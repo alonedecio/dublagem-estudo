@@ -1,0 +1,36 @@
+# Dublagem de estudo EN -> pt-BR (instruções para o Claude)
+
+Objetivo: dublar cursos em inglês do dono do repositório, só para estudo pessoal. Resultado = MP4 dublado,
+sem legenda gravada. Sem APIs pagas. Voz: Edge-TTS (padrão) ou clone local (Qwen3-TTS) se o dono pedir.
+Use só arquivos que o dono pode legitimamente processar; NÃO ajudar a remover DRM (ex.: app offline da Udemy).
+Não publicar/compartilhar vídeo com voz clonada de pessoa real.
+
+## Fluxo em 3 etapas
+1. `scripts/1_transcrever.sh VIDEO` -> `saida/NOME/en.srt` (Faster-Whisper; pesado, roda sem supervisão).
+2. **Claude traduz** `en.srt` -> `traducao/NOME/pt-br.srt` mantendo os MESMOS tempos (conferir com diff dos
+   timestamps). Pedir ao dono 1 parágrafo de contexto do curso. Corrigir erros do Whisper pelo contexto,
+   tom falado/informal, termos técnicos em inglês mantidos (Babel, ESLint, npm...), frases curtas
+   (português é mais longo que inglês; a voz será acelerada para caber). Trechos duvidosos: avisar o dono.
+   A tradução automática do M2M100 foi testada e é ruim demais; não usar.
+3. `scripts/3_dublar.sh VIDEO [edge|clone]` -> `saida/NOME/NOME_dublado.mp4`.
+Testes rápidos: `scripts/dublar.sh VIDEO 120` (vtv completo, só p/ conferir; usa M2M100 -> só serve p/ medir o pipeline).
+O original nunca é alterado; conferir sha256 antes/depois.
+
+## Armadilhas já descobertas (rede em nuvem com allowlist)
+- Python do projeto é 3.10 exato; `uv sync` baixa sozinho.
+- `uv sync` falha por `chatterbox-tts` (tarball do GitHub bloqueado): `setup.sh` remove essas linhas do pyproject.
+- Hosts liberados no ambiente: huggingface.co, cdn-lfs.huggingface.co, cas-bridge.xethub.hf.co,
+  cas-server.xethub.hf.co, us.aws.cdn.hf.co, speech.platform.bing.com, download.pytorch.org,
+  download-r2.pytorch.org, drive.google.com, drive.usercontent.google.com (YouTube não funciona: bot check).
+- Conector do Drive só baixa até 10 MB. Arquivos grandes: dono compartilha "qualquer pessoa com o link" e baixa-se com
+  `curl -L "https://drive.usercontent.google.com/download?id=ID&export=download&confirm=t"`.
+- Tarefa `tts` da CLI exige `--target_language_code pt-br` (senão: "unhashable type: 'dict'").
+- Clone de voz: colocar ~20 s limpos da fala do locutor (mono 24 kHz) em `vendor/pyvideotrans/f5-tts/locutor.wav`
+  e usar `--tts_type 4 --voice_role locutor.wav`. Modelos Qwen3-TTS-12Hz-0.6B-Base e -CustomVoice em
+  `vendor/pyvideotrans/models/` (2,4 GB cada, via huggingface_hub.snapshot_download).
+- Whisper `small` baixar com snapshot_download em `vendor/pyvideotrans/models/models--Systran--faster-whisper-small`.
+- Sem GPU a CPU é lenta (clone de voz principalmente). Não afirmar tempos que não foram medidos.
+
+## Nunca versionar
+Vídeos, áudios, legendas, amostras de voz e saídas (ver .gitignore). Não apagar o original do Drive sem o dono
+conferir; subir o dublado ao lado.

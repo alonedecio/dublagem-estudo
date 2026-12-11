@@ -8,3 +8,5 @@ saida/
 *.srt
 vendor/
 .venv/
+# traduções de cursos podem ser material protegido: não versionar
+traducao/
