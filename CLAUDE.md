@@ -11,6 +11,9 @@ Não publicar/compartilhar vídeo com voz clonada de pessoa real.
    timestamps). Pedir ao dono 1 parágrafo de contexto do curso. Corrigir erros do Whisper pelo contexto,
    tom falado/informal, termos técnicos em inglês mantidos (Babel, ESLint, npm...), frases curtas
    (português é mais longo que inglês; a voz será acelerada para caber). Trechos duvidosos: avisar o dono.
+   **Traduzir por FRASE COMPLETA, não por trecho de legenda:** unir trechos que formam uma frase, traduzir de forma
+   enxuta e redistribuir os tempos (início/fim dentro dos trechos originais). Isso melhorou muito a entonação do TTS
+   (v3 aprovada pelo dono; trechos de legenda cortados no meio davam voz picada e monótona).
    A tradução automática do M2M100 foi testada e é ruim demais; não usar.
 3. `scripts/3_dublar.sh VIDEO [edge|clone]` -> `saida/NOME/NOME_dublado.mp4`.
 Testes rápidos: `scripts/dublar.sh VIDEO 120` (vtv completo, só p/ conferir; usa M2M100 -> só serve p/ medir o pipeline).
@@ -34,3 +37,7 @@ O original nunca é alterado; conferir sha256 antes/depois.
 ## Nunca versionar
 Vídeos, áudios, legendas, amostras de voz e saídas (ver .gitignore). Não apagar o original do Drive sem o dono
 conferir; subir o dublado ao lado.
+
+## Decisões do dono
+- Voz padrão: `pt-BR-ThalitaMultilingualNeural` (preferida à Francisca). Clone de voz descartado para as aulas:
+  em CPU leva ~11x o tempo do áudio (medido) e o ganho é só estético. Usar Edge-TTS.

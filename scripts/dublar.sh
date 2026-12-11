@@ -2,12 +2,12 @@
 # Uso: scripts/dublar.sh VIDEO.mp4 [SEGUNDOS_DE_TESTE] [en]
 #   Com SEGUNDOS_DE_TESTE (ex.: 120) corta uma COPIA com os primeiros N segundos.
 #   O vídeo original nunca é alterado. Sem esse argumento (ou 0) processa o vídeo inteiro.
-# Variáveis: MODELO (padrão small), VOZ (padrão pt-BR-FranciscaNeural), CUDA=1 para GPU.
+# Variáveis: MODELO (padrão small), VOZ (padrão pt-BR-ThalitaMultilingualNeural), CUDA=1 para GPU.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 VIDEO="$(realpath "${1:?uso: dublar.sh VIDEO.mp4 [segundos] [idioma_origem]}")"
 SEG="${2:-0}"; ORIGEM="${3:-en}"
-MODELO="${MODELO:-small}"; VOZ="${VOZ:-pt-BR-FranciscaNeural}"
+MODELO="${MODELO:-small}"; VOZ="${VOZ:-pt-BR-ThalitaMultilingualNeural}"
 NOME="$(basename "${VIDEO%.*}")"
 SAIDA="$ROOT/saida/$NOME"; mkdir -p "$SAIDA"
 ENTRADA="$VIDEO"
