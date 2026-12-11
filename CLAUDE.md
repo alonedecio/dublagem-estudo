@@ -7,8 +7,12 @@ Não publicar/compartilhar vídeo com voz clonada de pessoa real.
 
 ## Fluxo em 3 etapas
 1. `scripts/1_transcrever.sh VIDEO` -> `saida/NOME/en.srt` (Faster-Whisper; pesado, roda sem supervisão).
-2. **Claude traduz** `en.srt` -> `traducao/NOME/pt-br.srt` mantendo os MESMOS tempos (conferir com diff dos
-   timestamps). Pedir ao dono 1 parágrafo de contexto do curso. Corrigir erros do Whisper pelo contexto,
+2. **Claude traduz** (aulas completas): `python3 -I scripts/frases.py prep en.srt frases.tsv` une os trechos em frases
+   (id, início, fim, texto); traduzir o TSV em blocos de ~110 frases (arquivos `pt_00N.tsv` = `id<TAB>texto_pt`;
+   texto `-` funde um fragmento curto à frase seguinte); `frases.py build frases.tsv pt.tsv pt-br.srt` remonta o SRT
+   com tempos exatos. Salvar em `traducao/NOME/pt-br.srt` onde NOME = nome do arquivo de vídeo sem extensão.
+   Antes de gerar a voz, conferir caracteres/segundo: média medida ~11 cps; evitar >17 cps.
+   (Trechos curtos de teste: traduzir à mão mantendo os MESMOS tempos.) Pedir ao dono 1 parágrafo de contexto do curso. Corrigir erros do Whisper pelo contexto,
    tom falado/informal, termos técnicos em inglês mantidos (Babel, ESLint, npm...), frases curtas
    (português é mais longo que inglês; a voz será acelerada para caber). Trechos duvidosos: avisar o dono.
    **Traduzir por FRASE COMPLETA, não por trecho de legenda:** unir trechos que formam uma frase, traduzir de forma
@@ -42,3 +46,8 @@ conferir; subir o dublado ao lado.
 - Voz padrão: `pt-BR-ThalitaMultilingualNeural` (preferida à Francisca). Clone de voz descartado para a parte 1 do curso
   da Lauren Tan (SpaceX): em CPU leva ~11x o tempo do áudio (medido em 11 de 22 trechos) e o ganho é só estético.
   Para outras aulas usar Edge-TTS por padrão; só clonar se o dono pedir de novo.
+
+## Medidas (4 CPUs, sem GPU)
+- Whisper `small` em aula de 55 min: ~36 min. Edge-TTS (425 trechos) + montagem: ~5,7 min.
+- Clone Qwen3-TTS 0,6B: ~24 min para ~2 min de fala (~12x o tempo do áudio).
+- Vídeo VP9 em MP4 funciona com `-c:v copy`, mas pode não tocar no Windows Media Player; para unir partes, reencodar em H.264.
