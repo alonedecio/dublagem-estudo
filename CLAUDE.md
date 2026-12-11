@@ -51,3 +51,10 @@ conferir; subir o dublado ao lado.
 - Whisper `small` em aula de 55 min: ~36 min. Edge-TTS (425 trechos) + montagem: ~5,7 min.
 - Clone Qwen3-TTS 0,6B: ~24 min para ~2 min de fala (~12x o tempo do áudio).
 - Vídeo VP9 em MP4 funciona com `-c:v copy`, mas pode não tocar no Windows Media Player; para unir partes, reencodar em H.264.
+
+## Antes de traduzir uma "parte 2" (lição aprendida)
+Conferir se não é duplicata: transcrever ~45 s do mesmo minuto (ex.: 36:00) nos arquivos e comparar. Na aula da Lauren Tan,
+"Part 2" tinha a mesma palestra da "Part 1" (mesmo conteúdo, tempos e palavras ligeiramente diferentes). O dono decidiu
+manter só a parte 1. Também: `aula.mp4` (480p) e `parte1_hd.mp4` têm o mesmo áudio (conferido), então a tradução vale para o HD.
+Nomes incertos do Whisper nessa aula: "GrockBot" (app) e "Grok 4.6" (modelo); trecho do npm no início é interpretação.
+Entrega: Drive via conector só aceita ~7 MB; usar SendUserFile (limite 500 MiB) com H.264 1080p -crf 27 -maxrate 1400k (~174 MB / 55 min).
