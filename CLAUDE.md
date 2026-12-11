@@ -39,5 +39,6 @@ Vídeos, áudios, legendas, amostras de voz e saídas (ver .gitignore). Não apa
 conferir; subir o dublado ao lado.
 
 ## Decisões do dono
-- Voz padrão: `pt-BR-ThalitaMultilingualNeural` (preferida à Francisca). Clone de voz descartado para as aulas:
-  em CPU leva ~11x o tempo do áudio (medido) e o ganho é só estético. Usar Edge-TTS.
+- Voz padrão: `pt-BR-ThalitaMultilingualNeural` (preferida à Francisca). Clone de voz descartado para a parte 1 do curso
+  da Lauren Tan (SpaceX): em CPU leva ~11x o tempo do áudio (medido em 11 de 22 trechos) e o ganho é só estético.
+  Para outras aulas usar Edge-TTS por padrão; só clonar se o dono pedir de novo.
