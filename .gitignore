@@ -1,0 +1,10 @@
+# Mídia e saídas: nunca versionar (direitos autorais / tamanho)
+videos/
+saida/
+*.mp4
+*.mkv
+*.mp3
+*.wav
+*.srt
+vendor/
+.venv/
